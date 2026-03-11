@@ -1,0 +1,19 @@
+{
+  "name": "orders-mongodb-sink",
+  "config": {
+    "connector.class": "com.mongodb.kafka.connect.MongoSinkConnector",
+    "topics": "orders.enriched",
+    "connection.uri": "${MONGODB_URI}",
+    "database": "orders_analytics",
+    "collection": "processed_orders",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "io.confluent.connect.avro.AvroConverter",
+    "value.converter.schema.registry.url": "http://schema-registry:8081",
+    "writemodel.strategy": "com.mongodb.kafka.connect.sink.writemodel.strategy.ReplaceOneBusinessKeyStrategy",
+    "document.id.strategy": "com.mongodb.kafka.connect.sink.processor.id.strategy.ProvidedInKeyStrategy",
+    "max.batch.size": "500",
+    "rate.limiting.timeout": "0",
+    "errors.tolerance": "all",
+    "errors.deadletterqueue.topic.name": "dlq.mongodb-sink-errors"
+  }
+}

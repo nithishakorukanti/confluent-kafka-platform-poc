@@ -1,0 +1,24 @@
+{
+  "name": "orders-s3-sink",
+  "config": {
+    "connector.class": "io.confluent.connect.s3.S3SinkConnector",
+    "topics": "orders.processed",
+    "s3.bucket.name": "${S3_BUCKET_NAME}",
+    "s3.region": "eu-west-2",
+    "flush.size": "1000",
+    "rotate.interval.ms": "600000",
+    "storage.class": "io.confluent.connect.s3.storage.S3Storage",
+    "format.class": "io.confluent.connect.s3.format.parquet.ParquetFormat",
+    "partitioner.class": "io.confluent.connect.storage.partitioner.TimeBasedPartitioner",
+    "partition.duration.ms": "3600000",
+    "path.format": "'year'=YYYY/'month'=MM/'day'=dd/'hour'=HH",
+    "locale": "en-GB",
+    "timezone": "Europe/London",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "io.confluent.connect.avro.AvroConverter",
+    "value.converter.schema.registry.url": "http://schema-registry:8081",
+    "errors.tolerance": "all",
+    "errors.deadletterqueue.topic.name": "dlq.s3-sink-errors",
+    "errors.deadletterqueue.topic.replication.factor": "3"
+  }
+}

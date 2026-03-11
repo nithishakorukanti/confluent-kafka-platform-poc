@@ -1,0 +1,23 @@
+{
+  "name": "orders-jdbc-source",
+  "config": {
+    "connector.class": "io.confluent.connect.jdbc.JdbcSourceConnector",
+    "connection.url": "jdbc:postgresql://postgres:5432/orders_db",
+    "connection.user": "${file:/secrets/db.properties:user}",
+    "connection.password": "${file:/secrets/db.properties:password}",
+    "table.whitelist": "orders,customers",
+    "mode": "timestamp+incrementing",
+    "timestamp.column.name": "updated_at",
+    "incrementing.column.name": "id",
+    "topic.prefix": "db.",
+    "poll.interval.ms": "5000",
+    "transforms": "createKey,extractField",
+    "transforms.createKey.type": "org.apache.kafka.connect.transforms.ValueToKey",
+    "transforms.createKey.fields": "id",
+    "transforms.extractField.type": "org.apache.kafka.connect.transforms.ExtractField$Key",
+    "transforms.extractField.field": "id",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "io.confluent.connect.avro.AvroConverter",
+    "value.converter.schema.registry.url": "http://schema-registry:8081"
+  }
+}
